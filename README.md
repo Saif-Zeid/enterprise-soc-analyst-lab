@@ -28,6 +28,31 @@ The Splunk server foundation is complete:
 - Splunk Web is accessible on port `8000`
 - Splunk is configured to start automatically at boot
 
+## Featured Investigation
+
+### Failed Login and Account Lockout Investigation
+
+Investigated repeated authentication failures against the local `employee1` account on `EMPLOYEE-PC`.
+
+Windows Security logs were forwarded to Splunk Enterprise and analyzed using SPL. A scheduled detection rule identified 12 failed logon attempts within a five-minute window and triggered a high-severity alert. The activity was then correlated with Windows Security Event ID `4740`, confirming that the account had been locked.
+
+**Investigation outcome:** Benign test activity  
+**Detection threshold:** 5 or more failures within 5 minutes  
+**Observed failures:** 12  
+**Source:** Local workstation (`::1`)  
+**MITRE ATT&CK mapping:** T1110 – Brute Force
+
+This investigation demonstrates:
+
+- Windows Security Event Log analysis
+- SPL search development
+- Threshold-based alerting
+- Failed-login and account-lockout correlation
+- Alert triage and incident classification
+- SOC investigation documentation
+
+[Read the complete investigation](investigations/failed-login-account-lockout.md)
+
 ## Planned Next Steps
 
 - Build a Windows employee workstation virtual machine
